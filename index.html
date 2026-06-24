@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Uniform Exchange Platform</title>
+    <style>
+        :root {
+            --primary-color: #2b6cb0;
+            --secondary-color: #ebf8ff;
+            --accent-color: #38a169; /* Green for Eco theme */
+            --text-color: #2d3748;
+            --bg-color: #f7fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* --- NEW: Eco Dashboard Styles --- */
+        .dashboard {
+            background: linear-gradient(135deg, #ebf8ff 0%, #c6f6d5 100%);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 2px solid var(--accent-color);
+        }
+
+        .dashboard-text h2 {
+            margin: 0;
+            color: var(--primary-color);
+        }
+
+        .credit-badge {
+            background-color: var(--accent-color);
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Form and Search Sections */
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .panel h2 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #4a5568;
+        }
+
+        .input-group input, .input-group select {
+            padding: 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover { background-color: #1a365d; }
+
+        .btn-success { background-color: var(--accent-color); width: 100%; margin-top: 10px;}
+        .btn-success:hover { background-color: #2f855a; }
+
+        /* Results Section */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .uniform-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .tag {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>E-Uniform Exchange</h1>
+        <p>Sustainable. Affordable. Community-Driven.</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="dashboard">
+            <div class="dashboard-text">
+                <h2>My Profile</h2>
+                <p style="margin: 5px 0 0 0; color: #4a5568;">Donate uniforms to earn Eco Credits and help the planet!</p>
+            </div>
+            <div class="credit-badge" id="ecoCreditDisplay">
+                🌱 0 Credits
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Donate a Uniform</h2>
+            <form id="donationForm" onsubmit="addUniform(event)">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Donor Name</label>
+                        <input type="text" id="d_name" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Phone Number</label>
+                        <input type="text" id="d_phone" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Address / City</label>
+                        <input type="text" id="d_address" required>
+                    </div>
+                    <div class="input-group">
+                        <label>School Name</label>
+                        <input type="text" id="d_school" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Uniform Type (e.g., Shirt)</label>
+                        <input type="text" id="d_type" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Condition</label>
+                        <select id="d_condition">
+                            <option>Like New</option>
+                            <option>Good</option>
+                            <option>Fair</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit">Submit Donation (+50 Credits)</button>
+            </form>
+        </div>
+
+        <div class="panel">
+            <h2>Find a Uniform</h2>
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>Search by School</label>
+                    <input type="text" id="searchSchool" placeholder="e.g., St. Mary's">
+                </div>
+                <div class="input-group">
+                    <label>Search by Type</label>
+                    <input type="text" id="searchType" placeholder="e.g., Tie">
+                </div>
+            </div>
+            <button onclick="filterUniforms()">Search</button>
+        </div>
+
+        <div id="resultsArea" class="results-grid"></div>
+
+    </div>
+
+    <script>
+        // 1. Database
+        let uniformDatabase = [
+            { id: 1, school: "St. Mary's College", type: "White Shirt", condition: "Like New", provider: "Mrs. Fernando", phone: "077-1234567", address: "Dockyard Road, Trincomalee" },
+            { id: 2, school: "Holy Family Convent", type: "Blue Tie", condition: "Good", provider: "Rajesh K.", phone: "071-9876543", address: "Inner Harbour Road" }
+        ];
+
+        // NEW: Track the user's Eco Credits
+        let myEcoCredits = 0;
+
+        function displayResults(data) {
+            const resultsArea = document.getElementById('resultsArea');
+            resultsArea.innerHTML = ''; 
+
+            if (data.length === 0) {
+                resultsArea.innerHTML = '<p style="color:red; font-weight:bold;">No uniforms found.</p>';
+                return;
+            }
+
+            data.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'uniform-card';
+                card.innerHTML = `
+                    <span class="tag">${item.condition}</span>
+                    <h3 style="margin: 0 0 10px 0;">${item.school}</h3>
+                    <p style="font-size: 14px; color: #4a5568;">
+                        <strong>Type:</strong> ${item.type} <br>
+                        <strong>Offered By:</strong> ${item.provider}
+                    </p>
+                    <button class="btn-success" onclick="requestExchange(${item.id})">Request Exchange</button>
+                `;
+                resultsArea.appendChild(card);
+            });
+        }
+
+        function requestExchange(itemId) {
+            const item = uniformDatabase.find(u => u.id === itemId);
+            alert(`EXCHANGE REQUEST INITIATED!\n\nPlease contact the donor to arrange the exchange:\n\nName: ${item.provider}\nPhone: ${item.phone}\nAddress: ${item.address}\n\nKeep our community sustainable!`);
+        }
+
+        function addUniform(event) {
+            event.preventDefault(); 
+
+            // Create new item
+            const newItem = {
+                id: Date.now(), 
+                provider: document.getElementById('d_name').value,
+                phone: document.getElementById('d_phone').value,
+                address: document.getElementById('d_address').value,
+                school: document.getElementById('d_school').value,
+                type: document.getElementById('d_type').value,
+                condition: document.getElementById('d_condition').value
+            };
+
+            uniformDatabase.push(newItem);
+
+            // --- NEW: Add Eco Credits and Update Dashboard ---
+            myEcoCredits = myEcoCredits + 50; 
+            document.getElementById('ecoCreditDisplay').innerText = `🌱 ${myEcoCredits} Credits`;
+
+            // Success message that mentions the reward
+            alert("Awesome! You just earned 50 Eco Credits for your donation. Your item is now live.");
+
+            document.getElementById('donationForm').reset();
+            displayResults(uniformDatabase);
+        }
+
+        function filterUniforms() {
+            const searchSchool = document.getElementById('searchSchool').value.toLowerCase();
+            const searchType = document.getElementById('searchType').value.toLowerCase();
+
+            const filtered = uniformDatabase.filter(item => {
+                return item.school.toLowerCase().includes(searchSchool) && 
+                       item.type.toLowerCase().includes(searchType);
+            });
+
+            displayResults(filtered);
+        }
+
+        window.onload = function() {
+            displayResults(uniformDatabase);
+        }
+    </script>
+</body>
+</html>
