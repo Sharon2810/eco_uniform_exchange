@@ -260,11 +260,24 @@
             });
         }
 
-        function requestExchange(itemId) {
-            const item = uniformDatabase.find(u => u.id === itemId);
-            alert(`EXCHANGE REQUEST INITIATED!\n\nPlease contact the donor to arrange the exchange:\n\nName: ${item.provider}\nPhone: ${item.phone}\nAddress: ${item.address}\n\nKeep our community sustainable!`);
-        }
-
+       function requestExchange(itemId) {
+    // 1. Find the item in your list
+    const item = uniformDatabase.find(u => u.id === itemId);
+    
+    // 2. Show the contact info to the user
+    const confirmed = confirm(`EXCHANGE REQUESTED!\n\nPlease contact the donor:\nName: ${item.provider}\nPhone: ${item.phone}\n\nClick OK to confirm the exchange and remove this item from the platform.`);
+    
+    // 3. If the user clicks "OK", remove it from the list
+    if (confirmed) {
+        // Filter the database to keep everything EXCEPT the one we just exchanged
+        uniformDatabase = uniformDatabase.filter(u => u.id !== itemId);
+        
+        // Refresh the display so it disappears from the screen immediately
+        displayResults(uniformDatabase);
+        
+        alert("The uniform has been marked as exchanged and removed from the list.");
+    }
+}
         function addUniform(event) {
             event.preventDefault(); 
 
